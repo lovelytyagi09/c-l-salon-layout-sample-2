@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C L Salon 名髮廊 - Birmingham's Inclusive Hair Sanctuary</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --salon-cream: #F8F5F0;
+            --salon-mauve: #C9A89A;
+            --salon-charcoal: #2C2C2C;
+            --salon-text: #555550;
+            --font-script: 'Cormorant Garamond', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            font-weight: 300;
+            background-color: var(--salon-cream);
+            color: var(--salon-text);
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: rgba(248, 245, 240, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand {
+            font-family: var(--font-script);
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--salon-charcoal);
+        }
+
+        .nav-link {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--salon-text);
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--salon-charcoal);
+        }
+
+        .btn-book {
+            background-color: var(--salon-charcoal);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            font-family: var(--font-sans);
+            transition: background-color 0.3s;
+            border: none;
+        }
+
+        .btn-book:hover {
+            background-color: rgba(44, 44, 44, 0.9);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-family: var(--font-script);
+            font-style: italic;
+            font-size: 1.125rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-script);
+            font-style: italic;
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-sans);
+            font-weight: 300;
+            letter-spacing: 1px;
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Typography */
+        .section-label {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--salon-text);
+        }
+
+        .section-title {
+            font-family: var(--font-script);
+            font-style: italic;
+            font-size: 3.5rem;
+            color: var(--salon-charcoal);
+        }
+
+        .body-text {
+            font-family: var(--font-sans);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            line-height: 1.8;
+        }
+
+        /* Services */
+        .service-card {
+            text-align: center;
+        }
+
+        .service-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            transition: transform 0.5s;
+        }
+
+        .service-card:hover .service-image {
+            transform: scale(1.1);
+        }
+
+        .service-name {
+            font-family: var(--font-script);
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--salon-charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-description {
+            font-family: var(--font-sans);
+            font-weight: 300;
+            font-size: 0.875rem;
+            color: var(--salon-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-meta {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(85, 85, 80, 0.7);
+        }
+
+        /* Private Room Banner */
+        .private-room-banner {
+            background-color: var(--salon-mauve);
+            padding: 4rem 1rem;
+        }
+
+        /* Stats */
+        .stats-bar {
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-family: var(--font-script);
+            font-style: italic;
+            font-size: 4rem;
+            color: var(--salon-charcoal);
+        }
+
+        .stat-label {
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--salon-text);
+        }
+
+        /* Feature Image */
+        .feature-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+
+        /* Tags */
+        .tag {
+            display: inline-block;
+            background-color: rgba(201, 168, 154, 0.3);
+            padding: 0.25rem 0.75rem;
+            font-size: 0.875rem;
+            font-family: var(--font-sans);
+            margin: 0.25rem;
+        }
+
+        /* Gallery */
+        .gallery-item {
+            overflow: hidden;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:nth-child(odd) {
+            transform: rotate(-1deg);
+        }
+
+        .gallery-item:nth-child(even) {
+            transform: rotate(1deg);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05) rotate(0deg);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Contact Icons */
+        .contact-icon {
+            color: var(--salon-mauve);
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            background-color: var(--salon-charcoal);
+            color: white;
+        }
+
+        .btn-cta {
+            background-color: white;
+            color: var(--salon-charcoal);
+            padding: 0.75rem 2rem;
+            font-family: var(--font-sans);
+            transition: background-color 0.3s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-cta:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--salon-charcoal);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline-dark {
+            border: 2px solid var(--salon-charcoal);
+            color: var(--salon-charcoal);
+            padding: 0.75rem 2rem;
+            transition: all 0.3s;
+        }
+
+        .btn-outline-dark:hover {
+            background-color: var(--salon-charcoal);
+            color: white;
+        }
+
+        .checkmark {
+            color: #22c55e;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .stat-number {
+                font-size: 3rem;
+            }
+
+            .service-image {
+                width: 180px;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-md navbar-light fixed-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="#">C L Salon 名髮廊</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item ms-md-3 mt-2 mt-md-0">
+                        <a href="https://www.fresha.com" target="_blank" class="btn btn-book">Book Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1920" alt="Salon interior" class="hero-image">
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+            <div class="hero-logo">CL</div>
+            <h1 class="hero-title">Where Every Woman Is Welcome</h1>
+            <p class="hero-subtitle px-3">Birmingham's inclusive hair sanctuary — specialists in Japanese hair straightening, colour and balayage.</p>
+            <a href="https://www.fresha.com" target="_blank" class="btn btn-book btn-lg">Book Now</a>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center py-5">
+                    <p class="section-label mb-3">Birmingham's Inclusive Salon</p>
+                    <h2 class="section-title mb-4">Complete Hair Care</h2>
+                    <p class="body-text fs-5">C L Salon 名髮廊 is nestled in Unit 2 of the China Court Building in Birmingham's China Town — a boutique salon dedicated to the art of beautiful hair and genuine hospitality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1717160675489-7779f2c91999?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400" alt="Japanese Hair Straightening" class="service-image">
+                        <h3 class="service-name">Japanese Hair Straightening</h3>
+                        <p class="service-description">Permanent results</p>
+                        <p class="service-meta">Consultation required</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400" alt="Haircut & Trim" class="service-image">
+                        <h3 class="service-name">Haircut & Trim</h3>
+                        <p class="service-description">All lengths · Precision cut</p>
+                        <p class="service-meta">30-45 min · £25+</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400" alt="Colour & Highlights" class="service-image">
+                        <h3 class="service-name">Colour & Highlights</h3>
+                        <p class="service-description">Full colour · Balayage · Ombré</p>
+                        <p class="service-meta">Consultation required</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1675034743339-0b0747047727?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400" alt="Balayage" class="service-image">
+                        <h3 class="service-name">Balayage</h3>
+                        <p class="service-description">Hand-painted · Sun-kissed gradient</p>
+                        <p class="service-meta">2-3 hours · £80+</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400" alt="Hair Extensions" class="service-image">
+                        <h3 class="service-name">Hair Extensions</h3>
+                        <p class="service-description">Add length and volume</p>
+                        <p class="service-meta">2-4 hours · From £150</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1629397685944-7073f5589754?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400" alt="Permanent Perm" class="service-image">
+                        <h3 class="service-name">Permanent Perm</h3>
+                        <p class="service-description">Curls and waves · Long-lasting</p>
+                        <p class="service-meta">2-3 hours · £65+</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1713180760640-c9ff9eb90b2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400" alt="Hair Treatment" class="service-image">
+                        <h3 class="service-name">Hair Treatment</h3>
+                        <p class="service-description">Deep repair · Nourish and strengthen</p>
+                        <p class="service-meta">30-45 min · £35+</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400" alt="Private Room" class="service-image">
+                        <h3 class="service-name">Private Room</h3>
+                        <p class="service-description">Full privacy · Muslim female guests only</p>
+                        <p class="service-meta">All services available</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Private Room Banner -->
+    <section class="private-room-banner">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="fs-1 mb-3">🕌</div>
+                    <h2 class="section-title mb-3">A Space Just For You</h2>
+                    <p class="body-text fs-5 mb-4" style="color: var(--salon-charcoal);">Exclusively for our Muslim female guests — all services available in complete privacy. No compromise.</p>
+                    <a href="https://wa.me/447833463669" target="_blank" class="btn btn-book btn-lg">Request Private Room via WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Split Section -->
+    <section id="about" class="py-5">
+        <div class="container py-5">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 order-lg-1">
+                    <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=800" alt="Salon interior" class="feature-image">
+                </div>
+                <div class="col-lg-6 order-lg-2">
+                    <p class="section-label mb-3">Our Story</p>
+                    <h2 class="section-title mb-4">Built on Craft & Inclusion</h2>
+                    <p class="body-text fs-5 mb-4">C L Salon 名髮廊 is a boutique salon in Birmingham's China Town dedicated to beautiful hair and genuine hospitality. We proudly offer a private room for Muslim female guests so every woman can enjoy expert hairdressing in complete privacy.</p>
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="checkmark me-3">✓</span>
+                            <span class="body-text">Open 7 days a week</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="checkmark me-3">✓</span>
+                            <span class="body-text">10+ professional services</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="checkmark me-3">✓</span>
+                            <span class="body-text">Private room available</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="checkmark me-3">✓</span>
+                            <span class="body-text">Japanese straightening specialists</span>
+                        </div>
+                    </div>
+                    <a href="#services" class="btn btn-book btn-lg">Explore Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar py-5">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-4 py-4 border-md-end">
+                    <div class="stat-number">7</div>
+                    <p class="stat-label">Days a Week</p>
+                </div>
+                <div class="col-md-4 py-4 border-md-end">
+                    <div class="stat-number">10+</div>
+                    <p class="stat-label">Services Offered</p>
+                </div>
+                <div class="col-md-4 py-4">
+                    <div class="fs-1 mb-2">🕌</div>
+                    <p class="stat-label">Private Room Available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Japanese Straightening Feature -->
+    <section class="py-5">
+        <div class="container py-5">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1717160675489-7779f2c91999?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=800" alt="Japanese hair straightening" class="feature-image">
+                </div>
+                <div class="col-lg-6">
+                    <p class="section-label mb-3">Signature Service</p>
+                    <h2 class="section-title mb-4">Japanese Hair Straightening</h2>
+                    <div class="mb-4">
+                        <span class="tag">⭐ Most Sought-After</span>
+                        <span class="tag">Permanent Results</span>
+                        <span class="tag">Frizz-Free</span>
+                        <span class="tag">Consultation Required</span>
+                    </div>
+                    <p class="body-text fs-5 mb-4">Using authentic Japanese techniques and premium products, we permanently smooth and straighten even the most resistant hair — delivering a glossy, silky finish that lasts through washes.</p>
+                    <div class="d-flex flex-column flex-sm-row gap-3">
+                        <a href="https://wa.me/447833463669" target="_blank" class="btn btn-book btn-lg">Book Consultation via WhatsApp</a>
+                        <a href="tel:01216225877" class="btn btn-outline-dark btn-lg">Call the Salon</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="py-5">
+        <div class="container py-5">
+            <p class="section-label text-center mb-3">Our Work</p>
+            <h2 class="section-title text-center mb-5">The Edit</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1711274093746-b588a17d2716?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600" alt="Gallery image 1" class="gallery-image">
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1712213396688-c6f2d536671f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600" alt="Gallery image 2" class="gallery-image">
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1700760934268-8aa0ef52ce0a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600" alt="Gallery image 3" class="gallery-image">
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1695527081848-1e46c06e6458?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600" alt="Gallery image 4" class="gallery-image">
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1626383137804-ff908d2753a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600" alt="Gallery image 5" class="gallery-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hours -->
+    <section class="py-5" style="background-color: rgba(255, 255, 255, 0.5);">
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="section-title mb-5">Open Every Day</h2>
+                    <div class="row">
+                        <div class="col-6 text-start body-text">Monday – Sunday</div>
+                        <div class="col-6 text-end body-text">10:00 AM – 6:00 PM</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-5">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <h2 class="section-title mb-5">Get in Touch</h2>
+                    <div class="mb-4 d-flex align-items-start">
+                        <svg class="contact-icon me-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <div>
+                            <p class="fw-bold mb-1" style="color: var(--salon-charcoal);">Address</p>
+                            <p class="body-text mb-0">
+                                Unit 2, China Court Building<br>
+                                3 Bath Passage<br>
+                                Birmingham B5 4ST
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mb-4 d-flex align-items-start">
+                        <svg class="contact-icon me-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                        </svg>
+                        <div>
+                            <p class="fw-bold mb-1" style="color: var(--salon-charcoal);">Phone</p>
+                            <a href="tel:01216225877" class="body-text text-decoration-none" style="color: var(--salon-text);">0121-622 5877</a>
+                        </div>
+                    </div>
+                    <div class="mb-4 d-flex align-items-start">
+                        <svg class="contact-icon me-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                        </svg>
+                        <div>
+                            <p class="fw-bold mb-1" style="color: var(--salon-charcoal);">WhatsApp Sharon</p>
+                            <a href="https://wa.me/447833463669" target="_blank" class="body-text text-decoration-none" style="color: var(--salon-text);">07833 463 669</a>
+                        </div>
+                    </div>
+                    <div class="mb-4 d-flex align-items-start">
+                        <svg class="contact-icon me-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <div>
+                            <p class="fw-bold mb-1" style="color: var(--salon-charcoal);">Book Online</p>
+                            <a href="https://www.fresha.com" target="_blank" class="body-text text-decoration-none" style="color: var(--salon-text);">Fresha</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2429.7!2d-1.899!3d52.477!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTLCsDI4JzM3LjIiTiAxwrA1Myc1Ni40Ilc!5e0!3m2!1sen!2suk!4v1234567890"
+                        width="100%"
+                        height="400"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking CTA Banner -->
+    <section class="cta-banner py-5">
+        <div class="container py-4">
+            <div class="row">
+                <div class="col-lg-10 mx-auto text-center">
+                    <h2 class="section-title mb-3" style="color: white;">Book Your Appointment</h2>
+                    <p class="body-text fs-5 mb-4" style="color: rgba(255, 255, 255, 0.9);">Appointments are highly recommended. Let us know if you'd like the private room.</p>
+                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center mb-4">
+                        <a href="https://www.fresha.com" target="_blank" class="btn-cta">Book on Fresha</a>
+                        <a href="https://wa.me/447833463669" target="_blank" class="btn-cta">WhatsApp Sharon</a>
+                        <a href="tel:01216225877" class="btn-cta">Call the Salon</a>
+                    </div>
+                    <p class="body-text small" style="color: rgba(255, 255, 255, 0.7);">🕌 Private room available — request at time of booking.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5">
+        <div class="container">
+            <div class="text-center">
+                <div class="section-title mb-4" style="font-size: 2rem;">C L Salon 名髮廊</div>
+                <div class="d-flex justify-content-center gap-4 mb-4 flex-wrap">
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#services" class="nav-link">Services</a>
+                    <a href="#gallery" class="nav-link">Gallery</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+                <div class="d-flex justify-content-center gap-4 mb-4">
+                    <a href="https://www.fresha.com" target="_blank" class="text-decoration-none" style="color: var(--salon-text);">Fresha</a>
+                    <a href="https://wa.me/447833463669" target="_blank" class="text-decoration-none" style="color: var(--salon-text);">WhatsApp</a>
+                    <a href="tel:01216225877" class="text-decoration-none" style="color: var(--salon-text);">Call</a>
+                </div>
+                <p class="body-text small mb-0">© 2026 C L Salon. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                    const targetPosition = target.offsetTop - navbarHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+
+                    // Close mobile menu if open
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        bootstrap.Collapse.getInstance(navbarCollapse).hide();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
